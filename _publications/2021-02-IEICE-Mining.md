@@ -7,7 +7,7 @@ permalink: /publication/2021-02-IEICE-Mining
 date: 2021-02-23
 venue: '2021 IEICE Conference'
 link: 'https://www.ieice.org/publications/conferences/summary.php?id=CONF0000129371&ConfCd=2021G&session_num=BS-7&year=2021&ConfType=G'
-paperurl: 'http://chenxuan.space/files/2021-02-IEICE-Mining.pdf'
+paperurl: '/files/2021-02-IEICE-Mining.pdf'
 # slidesurl: ''
 citation: '<strong>X. Chen</strong>, K. Nguyen and H. Sekiya, "Investigating Dynamic Mining Time of Private Ethereum Blockchain on IoT Devices," IEICE Conferences Archives. The Institute of Electronics, Information and Communication Engineers, 2021.'
 share: false

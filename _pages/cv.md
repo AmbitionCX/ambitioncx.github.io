@@ -42,9 +42,10 @@ Publications
     {% include archive-single-cv.html %}
   {% endfor %}</ul>
   
+{% if site.talks.size > 0 %}
 Talks
 ======
   <ul>{% for post in site.talks reversed %}
     {% include archive-single-talk-cv.html  %}
   {% endfor %}</ul>
-
+{% endif %}

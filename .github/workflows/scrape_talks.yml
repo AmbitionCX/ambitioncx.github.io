@@ -1,0 +1,54 @@
+name: Update talk locations
+
+on:
+  push:
+    branches: [master]
+    paths:
+      - '_talks/**'
+      - 'talkmap.py'
+      - '.github/workflows/scrape_talks.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: talk-locations
+  cancel-in-progress: false
+
+jobs:
+  update:
+    if: github.ref == 'refs/heads/master'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: master
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install 'geopy>=2,<3' 'PyYAML>=6,<7'
+      - run: python talkmap.py
+      - name: Commit updated markers
+        id: markers
+        run: |
+          if git diff --quiet -- talkmap/org-locations.js; then
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add talkmap/org-locations.js
+          git commit -m 'Update talk locations'
+          git pull --rebase origin master
+          git push origin HEAD:master
+          echo 'changed=true' >> "$GITHUB_OUTPUT"
+      - name: Refresh branch-based Pages build
+        if: steps.markers.outputs.changed == 'true' || github.event_name == 'workflow_dispatch' || github.run_attempt > 1
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ "$(gh api "repos/$GITHUB_REPOSITORY/pages" --jq .build_type)" = legacy ]; then
+            gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds" --silent
+          fi

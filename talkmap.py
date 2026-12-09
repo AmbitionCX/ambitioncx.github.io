@@ -1,47 +1,47 @@
+"""Build the map markers from published talk locations in _talks/."""
+
+import json
+from pathlib import Path
+
+import yaml
+from geopy.extra.rate_limiter import RateLimiter
+from geopy.geocoders import Nominatim
 
 
-# # Leaflet cluster map of talk locations
-#
-# (c) 2016-2017 R. Stuart Geiger, released under the MIT license
-#
-# Run this from the _talks/ directory, which contains .md files of all your talks. 
-# This scrapes the location YAML field from each .md file, geolocates it with
-# geopy/Nominatim, and uses the getorg library to output data, HTML,
-# and Javascript for a standalone cluster map.
-#
-# Requires: glob, getorg, geopy
-
-import glob
-import getorg
-from geopy import Nominatim
-
-g = glob.glob("*.md")
-
-
-geocoder = Nominatim()
-location_dict = {}
-location = ""
-permalink = ""
-title = ""
+def read_locations(talks_dir):
+    locations = set()
+    for path in talks_dir.rglob("*.md"):
+        with path.open(encoding="utf-8") as source:
+            if source.readline().strip() != "---":
+                continue
+            header = []
+            for line in source:
+                if line.strip() == "---":
+                    break
+                header.append(line)
+        talk = yaml.safe_load("".join(header)) or {}
+        location = (talk.get("location") or "").strip()
+        if talk.get("published", True) and location:
+            locations.add(location)
+    return sorted(locations)
 
 
-for file in g:
-    with open(file, 'r') as f:
-        lines = f.read()
-        if lines.find('location: "') > 1:
-            loc_start = lines.find('location: "') + 11
-            lines_trim = lines[loc_start:]
-            loc_end = lines_trim.find('"')
-            location = lines_trim[:loc_end]
-                            
-           
-        location_dict[location] = geocoder.geocode(location)
-        print(location, "\n", location_dict[location])
+def main():
+    root = Path(__file__).resolve().parent
+    geocoder = Nominatim(user_agent="ambitioncx.github.io-talkmap", timeout=10)
+    geocode = RateLimiter(geocoder.geocode, min_delay_seconds=1, swallow_exceptions=False)
+    points = []
+    for location in read_locations(root / "_talks"):
+        result = geocode(location)
+        if result is None:
+            raise ValueError(f"Could not locate {location!r} from _talks")
+        points.append([location, result.latitude, result.longitude])
+
+    data = json.dumps(points, ensure_ascii=False, indent=2)
+    (root / "talkmap" / "org-locations.js").write_text(
+        f"var addressPoints = {data};\n", encoding="utf-8"
+    )
 
 
-m = getorg.orgmap.create_map_obj()
-getorg.orgmap.output_html_cluster_map(location_dict, folder_name="../talkmap", hashed_usernames=False)
-
-
-
-
+if __name__ == "__main__":
+    main()

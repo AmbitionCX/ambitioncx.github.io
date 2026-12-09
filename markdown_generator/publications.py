@@ -10,8 +10,9 @@
 
 # ## Data format
 # 
-# The TSV needs to have the following columns: pub_date, title, venue, excerpt, citation, site_url, and paper_url, with a header at the top. 
+# The TSV needs to have the following columns: pub_date, title, venue, excerpt, citation, url_slug, and paper_url, with a header at the top.
 # 
+# - The optional `category` is `books`, `manuscripts`, or `conferences`. A blank category appears under Other Publications.
 # - `excerpt` and `paper_url` can be blank, but the others must have values. 
 # - `pub_date` must be formatted as YYYY-MM-DD.
 # - `url_slug` will be the descriptive part of the .md file and the permalink URL for the page about the paper. The .md file will be `YYYY-MM-DD-[url_slug].md` and the permalink will be `https://[yourdomain]/publications/YYYY-MM-DD-[url_slug]`
@@ -35,6 +36,14 @@ import pandas as pd
 # In[3]:
 
 publications = pd.read_csv("publications.tsv", sep="\t", header=0)
+# Older TSV files have no category. Keep those entries in Other Publications.
+if "category" not in publications:
+    publications["category"] = "other"
+categories = publications["category"].fillna("other").astype(str).str.strip().replace("", "other")
+unknown = set(categories) - {"books", "manuscripts", "conferences", "other"}
+if unknown:
+    raise ValueError(f"Unknown publication categories: {', '.join(sorted(unknown))}")
+publications["category"] = categories
 publications
 
 
@@ -73,6 +82,7 @@ for row, item in publications.iterrows():
     md = "---\ntitle: \""   + item.title + '"\n'
     
     md += """collection: publications"""
+    md += "\ncategory: " + item.category
     
     md += """\npermalink: /publication/""" + html_filename
     

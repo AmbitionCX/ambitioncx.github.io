@@ -9,10 +9,12 @@ main:
     url: /publications/
 
   - title: "Talks"
-    url: /talks/    
+    url: /talks/
+    collection: talks
         
   - title: "Posts"
     url: /year-archive/
+    collection: posts
     
   - title: "CV"
     url: /cv/

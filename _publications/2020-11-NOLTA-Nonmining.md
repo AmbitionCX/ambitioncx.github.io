@@ -7,7 +7,7 @@ permalink: /publication/2020-11-NOLTA-Nonmining
 date: 2020-11-09
 venue: 'International Symposium on Nonlinear Theory and Its Applications (NOLTA)'
 link: 'https://www.ieice.org/publications/proceedings/summary.php?iconf=NOLTA&session_num=A4L-D&number=A4L-D-4&year=2020'
-paperurl: 'http://chenxuan.space/files/2020-11-NOLTA-Nonmining.pdf'
+paperurl: '/files/2020-11-NOLTA-Nonmining.pdf'
 # slidesurl: ''
 citation: '<strong>X. Chen</strong>, K. Nguyen and H. Sekiya, "Monitoring Private Blockchain Performance on Non-Mining Nodes," In Proceedings of the International Symposium on Nonlinear Theory and Its Applications, NOLTA, IEICE Proceedings Series 74.A4L-D-4 (2020).'
 share: false

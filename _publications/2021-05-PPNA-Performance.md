@@ -7,7 +7,7 @@ permalink: /publication/2021-05-PPNA-Performance
 date: 2021-05-12
 venue: 'Peer-to-Peer Networking and Applications'
 link: 'https://link.springer.com/article/10.1007/s12083-021-01148-9'
-paperurl: 'http://chenxuan.space/files/2021-05-PPNA-Performance.pdf'
+paperurl: '/files/2021-05-PPNA-Performance.pdf'
 # slidesurl: ''
 citation: '<strong>X. Chen</strong>, K. Nguyen and H. Sekiya, "An Experimental Study on Performance of Private Blockchain in IoT Applications," in Peer-to-Peer Networking and Applications, vol. 14, pp. 3075–3091 12 May, 2021.'
 share: false

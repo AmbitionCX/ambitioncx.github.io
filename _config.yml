@@ -8,11 +8,11 @@
 
 # Basic Site Settings
 locale                   : "en-US"
-title                    : "Homepage"
+title                    : "Xuan Chen"
 title_separator          : "-"
 name                     : &name "Chen Xuan"
-description              : &description "Ph.D. student"
-url                      : https://chenxuan.space
+description              : &description "Xuan Chen is a Ph.D. candidate at Fudan University working on visual analytics for blockchain systems and zero-knowledge proofs."
+url                      : https://ambitioncx.github.io
 baseurl                  : ""
 repository               : "AmbitionCX/ambitioncx.github.io"
 
@@ -24,7 +24,7 @@ author:
   avatar           : "me.jpg"
   name             : "Chen Xuan"
   pronouns         : # example: "she/her"  
-  bio              : "Ph.D. student in School of Data Science, Fudan University"
+  bio              : "Ph.D. candidate in School of Data Science, Fudan University"
   location         : "Shanghai, China"
   employer         : "Fudan University"
   uri              : # URL
@@ -146,7 +146,7 @@ social:
 
 # Analytics
 analytics:
-  provider               :  "false" # false (default), "google", "google-universal", "google-analytics-4", "custom"
+  provider               : false # false (default), "google", "google-universal", "google-analytics-4", "custom"
   google:
     tracking_id          :
 
@@ -183,6 +183,10 @@ exclude:
   - README
   - tmp
   - vendor
+  - bundle_packages
+  - markdown_generator
+  - talkmap.py
+  - talkmap.ipynb
 keep_files:
   - .git
   - .svn

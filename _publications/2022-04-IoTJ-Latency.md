@@ -7,7 +7,7 @@ permalink: /publication/2022-04-IoTJ-Latency
 date: 2022-04-07
 venue: 'IEEE Internet of Things Journal'
 link: 'https://ieeexplore.ieee.org/abstract/document/9751067'
-paperurl: 'http://chenxuan.space/files/2022-04-IoTJ-Latency.pdf'
+paperurl: '/files/2022-04-IoTJ-Latency.pdf'
 # slidesurl: ''
 citation: '<strong>X. Chen</strong>, K. Nguyen and H. Sekiya, "On the Latency Performance in Private Blockchain Networks," in IEEE Internet of Things Journal, vol. 9, no. 19, pp. 19246-19259, 1 Oct.1, 2022.'
 share: false
