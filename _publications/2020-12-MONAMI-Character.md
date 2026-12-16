@@ -10,7 +10,6 @@ venue_short: "MONAMI"
 date: 2020-12-22
 venue: 'Mobile Networks and Management: 10th EAI International Conference (MONAMI)'
 link: 'https://link.springer.com/chapter/10.1007/978-3-030-64002-6_16'
-paperurl: '/files/2020-12-MONAMI-Character.pdf'
 # slidesurl: ''
 citation: '<strong>X. Chen</strong>, K. Nguyen and H. Sekiya, "Characterizing Latency Performance in Private Blockchain Network," In Proceedings of the Mobile Networks and Management: 10th EAI International Conference, MONAMI, Chiba, Japan, 2020, No. 10-12, vol 338. Springer, Cham.'
 share: false

@@ -10,7 +10,6 @@ venue_short: "ISCIT"
 date: 2021-11-09
 venue: 'IEEE International Symposium on Communications and Information Technologies (ISCIT)'
 link: 'https://ieeexplore.ieee.org/abstract/document/9590601'
-paperurl: '/files/2021-11-ISCIT-IOTA.pdf'
 # slidesurl: ''
 citation: '<strong>X. Chen</strong>, R. Nakada, K. Nguyen and H. Sekiya, "A Comparison of Distributed Ledger Technologies in IoT: IOTA versus Ethereum," In Proceedings of the 20th International Symposium on Communications and Information Technologies, ISCIT, Tottori, Japan, 2021, pp. 182-187.'
 share: false

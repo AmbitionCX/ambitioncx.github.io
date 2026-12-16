@@ -10,7 +10,6 @@ venue_short: "JOV"
 date: 2024-03-18
 venue: 'Journal of Visualization'
 link: 'https://link.springer.com/article/10.1007/s12650-024-00969-z'
-paperurl: '/files/2024-03-JoV-Consensus.pdf'
 # slidesurl: ''
 citation: '<strong>X. Chen</strong>, X. Zhang, Z. Wang, K. Yu, W. Kam-Kwai, H. Guo and S. Chen, "Visual Analytics for Security Threats Detection in Ethereum Consensus Layer," J Vis 27, 469–483 (2024).'
 share: false
