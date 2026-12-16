@@ -1,6 +1,6 @@
 ---
 layout: archive
-title: "CV"
+title: "Résumé"
 permalink: /cv/
 author_profile: true
 redirect_from:
@@ -8,9 +8,10 @@ redirect_from:
 ---
 
 {% include base_path %}
+{% include ordered-publications.html %}
 
 Education
-======
+------
 * 2024.09 - 2028.06: *Ph.D. Student* in School of Data Science, Fudan University. (Expected)
   * Majored in: Electronic Information
   * Worked in: [FDUVIS](https://fduvis.net/)
@@ -23,28 +24,35 @@ Education
   * Majored in: Information Engineering
 
 Work experience
-======
+------
 * Sep. - Dec. 2024: Nethermind PhD Internship
   * Nethermind
   * Duties includes: Study MEV activities and consensus protocols
   
-Skills
-======
-* Proficient in Ethereum fundamentals, familiar with various consensus algorithms.
-* Knowledgeable in computer networking, data structures and algorithms, and multiple Linux distributions.
-* Experienced with Python, Node.js, Golang, Solidity, and Bash programming languages.
-* Skilled in using MySQL, PostgreSQL, ClickHouse, and SQLite databases.
-* Competent in TypeScript and Vue.js for web development.
+Technical Skills & Research Expertise
+------
+{: #skills}
+
+* **Artificial Intelligence & LLMs** — LLM-assisted programming, prompt engineering, context construction, and LLM evaluation for software debugging.
+* **Visual Analytics & HCI** — Interactive visualization, graph visualization, human-AI interaction, and user-centered system design and evaluation.
+* **Blockchain & Cryptography** — Ethereum consensus protocols, MEV analysis, smart contracts, zero-knowledge proofs, and arithmetic circuit analysis.
+* **Programming & Development** — Python, TypeScript, JavaScript, Go, Solidity, Circom, and Bash.
+* **Data Engineering** — Large-scale data collection, processing, and analysis with PostgreSQL, ClickHouse, MySQL, and SQLite.
+* **Web Technologies** — Vue.js, D3.js, Node.js, and interactive visual analytics system development.
+
+Honors and Awards
+------
+{% include awards.html %}
 
 Publications
-======
-  <ul>{% for post in site.publications reversed %}
+------
+  <ul>{% for post in ordered_publications %}
     {% include archive-single-cv.html %}
   {% endfor %}</ul>
   
 {% if site.talks.size > 0 %}
 Talks
-======
+------
   <ul>{% for post in site.talks reversed %}
     {% include archive-single-talk-cv.html  %}
   {% endfor %}</ul>

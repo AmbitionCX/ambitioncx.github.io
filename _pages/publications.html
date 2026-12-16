@@ -6,46 +6,41 @@ author_profile: true
 ---
 
 {% include base_path %}
+{% include ordered-publications.html %}
 
 <!-- New style rendering if publication categories are defined -->
 {% if site.publication_category %}
   {% for category in site.publication_category  %}
     {% assign title_shown = false %}
-    {% for post in site.publications reversed %}
+    {% for post in ordered_publications %}
       {% if post.category != category[0] %}
         {% continue %}
       {% endif %}
       {% unless title_shown %}
-        <h2 id="{{ category[0] | slugify }}">{{ category[1].title }}</h2><hr />
+        <h2 id="{{ category[0] | slugify }}">{{ category[1].title }}</h2>
         {% assign title_shown = true %}
       {% endunless %}
       {% include archive-single.html %}
     {% endfor %}
   {% endfor %}
   {% assign other_heading_shown = false %}
-  {% for post in site.publications reversed %}
+  {% for post in ordered_publications %}
     {% unless site.publication_category[post.category] %}
       {% unless other_heading_shown %}
-        <h2 id="other">Other Publications</h2><hr />
+        <h2 id="other">Other Publications</h2>
         {% assign other_heading_shown = true %}
       {% endunless %}
       {% include archive-single.html %}
     {% endunless %}
   {% endfor %}
 {% else %}
-  {% for post in site.publications reversed %}
+  {% for post in ordered_publications %}
     {% include archive-single.html %}
   {% endfor %}
 {% endif %}
 
-<hr class="dashed">
+<hr>
 
 {% if site.author.googlescholar %}
   <div class="wordwrap" style="font-size: small;">You can also find my articles on my <a href="{{site.author.googlescholar}}">Google Scholar</a> profile.</div>
 {% endif %}
-
-<style>
-  hr.dashed {
-  border-top: 1px dashed #bbb;
-}
-</style>

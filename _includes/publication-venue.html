@@ -1,0 +1,5 @@
+{% if include.paper.status == 'accepted' %}
+  Accepted for publication in <i>{{ include.paper.venue | escape }}</i>{% if include.paper.venue_short %} ({{ include.paper.venue_short | escape }}){% endif %}
+{% else %}
+  Published in <i>{{ include.paper.venue | escape }}</i>{% if include.paper.date %}, {{ include.paper.date | date: "%Y" }}{% endif %}
+{% endif %}

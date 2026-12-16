@@ -1,0 +1,8 @@
+{% if include.paper.arxiv != nil %}
+  {% assign arxiv_url = include.paper.arxiv | strip %}
+  {% if arxiv_url == empty %}
+    <span class="arxiv-pending">arXiv (coming soon)</span>
+  {% else %}
+    <a href="{{ arxiv_url | escape }}"><i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i> arXiv</a>
+  {% endif %}
+{% endif %}

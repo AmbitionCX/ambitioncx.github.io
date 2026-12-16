@@ -1,0 +1,4 @@
+{% comment %}Accepted papers have no publication date yet.{% endcomment %}
+{% assign accepted_papers = site.publications | where: 'status', 'accepted' | sort: 'title' %}
+{% assign published_papers = site.publications | where_exp: 'paper', "paper.status != 'accepted'" | sort: 'date' | reverse %}
+{% assign ordered_publications = accepted_papers | concat: published_papers %}

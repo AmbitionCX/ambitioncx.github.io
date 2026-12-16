@@ -1,0 +1,28 @@
+---
+layout: null
+sitemap: false
+---
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 440" preserveAspectRatio="none" fill="none">
+  <defs>
+    <linearGradient id="ink">
+      <stop stop-color="#4daff9" stop-opacity=".1"/>
+      <stop offset=".28" stop-color="#389ef4" stop-opacity=".36"/>
+      <stop offset=".72" stop-color="#627cf5" stop-opacity=".42"/>
+      <stop offset="1" stop-color="#439dff" stop-opacity=".24"/>
+    </linearGradient>
+  </defs>
+  <g stroke="url(#ink)" stroke-width="1">
+    {% for i in (0..32) %}
+      <path d="M0 {{ i | times: 4 | plus: 130 }}
+        C140 {{ i | times: 4 | plus: 70 }}, 165 {{ i | plus: 420 }}, 365 {{ i | times: -3 | plus: 274 }}
+        S650 {{ i | times: 8 | minus: 86 }}, 800 {{ i | times: 3 | plus: 180 }}"/>
+    {% endfor %}
+  </g>
+  <g stroke="url(#ink)" stroke-linecap="round">
+    {% for i in (0..18) %}
+      <path stroke-width="2.6" stroke-dasharray=".1 11" d="M0 270
+        C120 {{ i | times: -9 | plus: 540 }}, 190 {{ i | times: -6 | plus: 135 }}, 394 {{ i | times: 6 | plus: 184 }}
+        S655 {{ i | times: 9 | plus: 225 }}, 800 145"/>
+    {% endfor %}
+  </g>
+</svg>

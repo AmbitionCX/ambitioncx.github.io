@@ -10,7 +10,7 @@
 locale                   : "en-US"
 title                    : "Xuan Chen"
 title_separator          : "-"
-name                     : &name "Chen Xuan"
+name                     : &name "Xuan Chen"
 description              : &description "Xuan Chen is a Ph.D. candidate at Fudan University working on visual analytics for blockchain systems and zero-knowledge proofs."
 url                      : https://ambitioncx.github.io
 baseurl                  : ""
@@ -22,7 +22,8 @@ repository               : "AmbitionCX/ambitioncx.github.io"
 author:
   # Biographic information
   avatar           : "me.jpg"
-  name             : "Chen Xuan"
+  name             : "Xuan Chen"
+  name_zh          : "陈玄"
   pronouns         : # example: "she/her"  
   bio              : "Ph.D. candidate in School of Data Science, Fudan University"
   location         : "Shanghai, China"
@@ -88,7 +89,7 @@ teaser                   :  # filename of teaser fallback teaser image placed in
 breadcrumbs              : false # true, false (default)
 words_per_minute         : 160
 future                   : true
-read_more                : "enabled" # if enabled, adds "Read more" links to excerpts
+read_more                : "disabled" # if enabled, adds "Read more" links to excerpts
 talkmap_link             : true      #change to true to add link to talkmap on talks page
 comments:
   provider               : # false (default), "disqus", "discourse", "facebook", "google-plus", "staticman", "custom"
@@ -116,9 +117,6 @@ staticman:
       type               : "date"
       options:
         format           : "iso8601" # "iso8601" (default), "timestamp-seconds", "timestamp-milliseconds"
-atom_feed:
-  hide                   : false     # change to true to hide the RSS feed in the footer
-  path                   : # blank (default) uses feed.xml
 
 
 # SEO Related
@@ -130,7 +128,7 @@ yandex_site_verification :
 
 # Social Sharing
 twitter:
-  username               : &twitter
+  username               : "ChenXuan_C"
 facebook:
   username               :
   app_id                 :
@@ -157,6 +155,8 @@ include:
   - _pages
   - files
 exclude:
+  - CircomVis.pdf
+  - TraceWeaver.pdf
   - "*.sublime-project"
   - "*.sublime-workspace"
   - .asset-cache
@@ -170,8 +170,10 @@ exclude:
   - CHANGELOG
   - Capfile
   - config
+  - CONTRIBUTING.md
   - Dockerfile
   - Gemfile
+  - Gemfile.lock
   - Gruntfile.js
   - gulpfile.js
   - LICENSE
@@ -179,6 +181,8 @@ exclude:
   - log
   - node_modules
   - package.json*
+  - package-lock.json
+  - pnpm-lock.yaml
   - Rakefile
   - README
   - tmp
@@ -302,7 +306,6 @@ timezone: Etc/UTC # http://en.wikipedia.org/wiki/List_of_tz_database_time_zones
 
 # Plugins
 plugins:
-  - jekyll-feed
   - jekyll-gist
   - jekyll-paginate
   - jekyll-sitemap
@@ -311,7 +314,6 @@ plugins:
 
 # Mimic GitHub Pages with --safe
 whitelist:
-  - jekyll-feed
   - jekyll-gist
   - jekyll-paginate
   - jekyll-sitemap

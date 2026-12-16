@@ -1,0 +1,79 @@
+// The publication archive, individual papers and CV share the homepage grid.
+.js .academic-page { padding-bottom: 4em; }
+
+.academic-page {
+  color: #303f52;
+  font-size: 16px;
+  line-height: 1.65;
+
+  #main {
+    width: 90%;
+    max-width: 1000px;
+    padding: 0;
+    margin-top: 46px;
+    animation: none;
+
+    a:not(.btn) {
+      color: $blue;
+      text-decoration: none;
+      &:hover { text-decoration: underline; }
+    }
+  }
+
+  .page__title, .archive > h2 {
+    color: $ink;
+    font-family: $display;
+    line-height: 1.2;
+    letter-spacing: -.02em;
+  }
+  .page__title { font-size: 34px; }
+  .archive > h2 {
+    font-size: 25px;
+    border-bottom: 1px solid $rule;
+    padding-bottom: 10px;
+  }
+  .archive > ul:not(.awards) { padding-left: 1.25em; }
+  .list__item { padding-right: 0; }
+  .archive__item-title { font-size: 18px; line-height: 1.35; }
+  .archive__item p { margin-top: 6px; font-size: 15px; }
+  .archive__item-excerpt, .archive__item p span { color: #52647b; }
+  .sidebar .author__name { font: bold 21px $display; color: $ink; }
+  .sidebar p, .sidebar li { font-size: 14px; }
+
+  @include breakpoint($large) {
+    #main {
+      display: grid;
+      grid-template-columns: 20% minmax(0, 1fr);
+      gap: 6%;
+      &::before, &::after { display: none; }
+    }
+
+    .sidebar, .archive, .page {
+      width: 100%;
+      padding: 0;
+      margin: 0;
+    }
+    .sidebar {
+      position: sticky;
+      top: $masthead-height + 28px;
+      align-self: start;
+      height: auto;
+      max-height: calc(100vh - 110px);
+      overflow-y: auto;
+    }
+    .author__avatar img {
+      max-width: 156px;
+      padding: 4px;
+      border-color: $rule;
+    }
+  }
+
+  @media (max-width: 600px) {
+    #main { margin-top: 24px; }
+    .page__title { font-size: 27px; }
+    .archive > h2 { font-size: 22px; }
+    .author__content { padding: 0 10px; }
+    .sidebar .author__name { font-size: 18px; }
+    .sidebar .author__bio { font-size: 13px; }
+  }
+}

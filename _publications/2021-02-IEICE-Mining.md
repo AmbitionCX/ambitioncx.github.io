@@ -3,7 +3,10 @@ title: "Investigating Dynamic Mining Time of Private Ethereum Blockchain on IoT 
 collection: publications
 category: conferences
 permalink: /publication/2021-02-IEICE-Mining
-# excerpt: ''
+figure: /images/publications/mining.png
+figure_alt: "Mining time and difficulty across successive blocks on a Raspberry Pi 4 (Figure 1a)."
+authors: "Xuan Chen, Kien Nguyen, Hiroo Sekiya"
+venue_short: "IEICE"
 date: 2021-02-23
 venue: '2021 IEICE Conference'
 link: 'https://www.ieice.org/publications/conferences/summary.php?id=CONF0000129371&ConfCd=2021G&session_num=BS-7&year=2021&ConfType=G'

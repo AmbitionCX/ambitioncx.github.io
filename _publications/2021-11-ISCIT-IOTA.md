@@ -3,7 +3,10 @@ title: "A Comparison of Distributed Ledger Technologies in IoT: IOTA versus Ethe
 collection: publications
 category: conferences
 permalink: /publication/2021-11-ISCIT-IOTA
-# excerpt: ''
+figure: /images/publications/iota-ethereum.png
+figure_alt: "Ethereum and IOTA sender and receiver configurations for the IoT experiment (Figure 2)."
+authors: "Xuan Chen, Ryota Nakada, Kien Nguyen, Hiroo Sekiya"
+venue_short: "ISCIT"
 date: 2021-11-09
 venue: 'IEEE International Symposium on Communications and Information Technologies (ISCIT)'
 link: 'https://ieeexplore.ieee.org/abstract/document/9590601'

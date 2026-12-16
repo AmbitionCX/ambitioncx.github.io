@@ -1,0 +1,19 @@
+<ul class="awards">
+  {% for award in site.data.awards %}
+    <li>
+      <time datetime="{{ award.date }}">
+        {%- if award.date.size == 10 -%}
+          {{ award.date | date: '%b %-d, %Y' }}
+        {%- else -%}
+          {{ award.date | append: '-01' | date: '%b %Y' }}
+        {%- endif -%}
+      </time>
+      <div>
+        <strong>{{ award.title }}</strong> <span>{{ award.event }}</span>
+        {% if award.presentation %}
+          <div class="award-presentation">{{ award.presentation }}</div>
+        {% endif %}
+      </div>
+    </li>
+  {% endfor %}
+</ul>

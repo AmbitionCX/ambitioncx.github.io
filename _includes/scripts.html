@@ -1,3 +1,5 @@
+<script src="{{ '/assets/js/navigation.js' | relative_url }}"></script>
+{% unless page.layout == 'home' %}
 <script src="{{ base_path }}/assets/js/main.min.js"></script>
-
+{% endunless %}
 {% include analytics.html %}

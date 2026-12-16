@@ -3,7 +3,10 @@ title: "[Invited Lecture] Probabilistic Analysis on Mining Time in Private Block
 collection: publications
 category: conferences
 permalink: /publication/2021-10-NS-Probabilistic
-# excerpt: ''
+figure: /images/publications/mining-time-model.svg
+figure_alt: "Illustration of the exponential model for mining time described in the NS2021-77 abstract."
+authors: "Xuan Chen, Kien Nguyen, Hiroo Sekiya"
+venue_short: "NS"
 date: 2021-10-08
 venue: 'Technical Committee on Network Systems (NS)'
 link: 'https://ken.ieice.org/ken/paper/20211008eC5N/eng/'

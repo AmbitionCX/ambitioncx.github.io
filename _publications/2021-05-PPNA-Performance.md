@@ -3,7 +3,10 @@ title: "An Experimental Study on Performance of Private Blockchain in IoT Applic
 collection: publications
 category: manuscripts
 permalink: /publication/2021-05-PPNA-Performance
-# excerpt: ''
+figure: /images/publications/iot-testbed.jpg
+figure_alt: "Indoor testbed with a laptop, Wi-Fi router and Raspberry Pi nodes (Figure 7b)."
+authors: "Xuan Chen, Kien Nguyen, Hiroo Sekiya"
+venue_short: "PPNA"
 date: 2021-05-12
 venue: 'Peer-to-Peer Networking and Applications'
 link: 'https://link.springer.com/article/10.1007/s12083-021-01148-9'

@@ -1,58 +1,93 @@
-/* ==========================================================================
-   MASTHEAD
-   ========================================================================== */
+.site-width {
+  width: 90%;
+  max-width: 1000px;
+  margin: 0 auto;
+}
 
 .masthead {
   position: fixed;
-  background: white;
-  border-bottom: 1px solid $border-color;
-  height: $masthead-height;
-  top: 0;
-  width: 100%;
-
-  -webkit-animation: intro 0.3s both;
-          animation: intro 0.3s both;
-  -webkit-animation-delay: 0.15s;
-          animation-delay: 0.15s;
+  inset: 0 0 auto;
+  background: #fff;
+  border-bottom: 1px solid $rule;
   z-index: 20;
+}
 
-  &__inner-wrap {
-    @include container;
-    @include clearfix;
-    padding: 1em 1em 1em;
-    font-family: $sans-serif-narrow;
+.site-nav, #nav-links, .nav-github {
+  display: flex;
+  align-items: center;
+}
 
-    @include breakpoint($x-large) {
-      max-width: $x-large;
-    }
+.site-nav {
+  justify-content: space-between;
+  min-height: $masthead-height;
 
-    nav {
-      z-index: 10;
-    }
-
-    a {
-      text-decoration: none;
-    }
+  a {
+    text-decoration: none;
+    color: $ink;
+    &:hover, &[aria-current] { color: $blue; }
   }
 }
 
-.masthead__menu {
+.wordmark img { display: block; width: 148px; }
+.nav-toggle { display: none; }
 
-  ul {
-    margin: 0;
-    padding: 0;
-    clear: both;
-    list-style-type: none;
+#nav-links {
+  gap: 34px;
+  font-size: 16px;
+  font-weight: 500;
+
+  a { position: relative; padding: 10px 0; }
+  [aria-current]::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 2px;
+    height: 2px;
+    background: $blue;
+  }
+
+  .nav-github {
+    gap: 8px;
+    padding-left: 30px;
+    border-left: 1px solid $rule;
+    padding-block: 0;
+
+    .fab { font-size: 20px; }
+    .fas { font-size: 11px; }
   }
 }
 
-.masthead__menu-item {
-  display: block;
-  list-style-type: none;
-  white-space: nowrap;
+@media (max-width: 780px) {
+  .wordmark img { width: 128px; }
 
-  &--lg {
-    padding-right: 2em;
-    font-weight: 700;
+  .js .nav-toggle {
+    display: block;
+    padding: 10px;
+    background: none;
+    border: 0;
+    font-size: 21px;
+    color: $ink;
+  }
+
+  .js .nav-toggle[aria-expanded="false"] + #nav-links { display: none; }
+  .js #nav-links {
+    position: absolute;
+    inset: 100% 0 auto;
+    background: white;
+    border-block: 1px solid $rule;
+    padding: 10px 5% 18px;
+    box-shadow: 0 10px 16px rgba($ink, .08);
+    flex-direction: column;
+    align-items: start;
+    max-height: calc(100vh - #{$masthead-height});
+    overflow: auto;
+    gap: 4px;
+
+    .nav-github { padding: 10px 0; border-left: 0; }
+  }
+
+  .no-js {
+    body { padding-top: 0; }
+    .masthead { position: static; }
+    .site-nav, #nav-links { flex-wrap: wrap; gap: 12px; }
   }
 }

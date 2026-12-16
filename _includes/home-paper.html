@@ -1,0 +1,51 @@
+<article class="paper"{% if paper.featured %} data-featured{% endif %}>
+  {% if paper.figure %}
+    <a class="paper__figure" href="{{ paper.url | relative_url }}" tabindex="-1">
+      {% assign default_alt = paper.title | prepend: "Figure from " %}
+      {% assign figure_ext = paper.figure | split: '.' | last | downcase %}
+      {% if figure_ext == 'png' or figure_ext == 'jpg' or figure_ext == 'jpeg' %}
+        {% assign webp_480 = paper.figure | replace: '.png', '-480.webp' | replace: '.jpg', '-480.webp' | replace: '.jpeg', '-480.webp' | relative_url %}
+        {% assign webp_720 = paper.figure | replace: '.png', '-720.webp' | replace: '.jpg', '-720.webp' | replace: '.jpeg', '-720.webp' | relative_url %}
+        <picture>
+          <source type="image/webp" srcset="{{ webp_480 }} 480w, {{ webp_720 }} 720w" sizes="(max-width: 560px) 360px, (max-width: 960px) 27vw, 240px">
+          <img src="{{ paper.figure | relative_url }}" alt="{{ paper.figure_alt | default: default_alt | escape }}" loading="lazy" decoding="async">
+        </picture>
+      {% else %}
+        <img src="{{ paper.figure | relative_url }}" alt="{{ paper.figure_alt | default: default_alt | escape }}" loading="lazy" decoding="async">
+      {% endif %}
+    </a>
+  {% endif %}
+  <div class="paper__info">
+    <h3><a href="{{ paper.url | relative_url }}">{{ paper.title | escape }}</a></h3>
+    {% if paper.authors %}
+      {% assign authors = paper.authors | split: ', ' %}
+      <p class="paper__authors">
+        {%- for author in authors -%}
+          {% if author == site.title %}<strong>{{ author | escape }}</strong>{% else %}{{ author | escape }}{% endif %}
+          {%- unless forloop.last %}, {% endunless -%}
+        {%- endfor -%}
+      </p>
+    {% endif %}
+    <p class="paper__venue">
+      {% if paper.status == 'accepted' %}
+        <span>Accepted</span>
+        for publication in {{ paper.venue | escape }}{% if paper.venue_short %} ({{ paper.venue_short | escape }}){% endif %}
+      {% else %}
+        {% capture suffix %} ({{ paper.venue_short }}){% endcapture %}
+        <span>{{ paper.venue_short }}{% if paper.date %} {{ paper.date | date: '%Y' }}{% endif %}</span>
+        {{ paper.venue | remove: suffix | escape }}
+      {% endif %}
+    </p>
+    <div class="paper__links">
+      {% include arxiv.html paper=paper %}
+      {% if paper.paperurl %}<a href="{{ paper.paperurl | relative_url }}"><i class="fas fa-file-pdf" aria-hidden="true"></i>PDF</a>{% endif %}
+      {% if paper.link %}<a href="{{ paper.link }}"><i class="fas fa-link" aria-hidden="true"></i>Publisher</a>{% endif %}
+      {% if paper.citation %}
+        <details>
+          <summary><i class="fas fa-quote-right" aria-hidden="true"></i>Cite</summary>
+          <p>{{ paper.citation }}</p>
+        </details>
+      {% endif %}
+    </div>
+  </div>
+</article>

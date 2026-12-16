@@ -3,7 +3,10 @@ title: "Characterizing Latency Performance in Private Blockchain Network"
 collection: publications
 category: conferences
 permalink: /publication/2020-12-MONAMI-Character
-# excerpt: ''
+figure: /images/publications/monami.png
+figure_alt: "Total latency excluding mining time for different transaction counts (Figure 13)."
+authors: "Xuan Chen, Kien Nguyen, Hiroo Sekiya"
+venue_short: "MONAMI"
 date: 2020-12-22
 venue: 'Mobile Networks and Management: 10th EAI International Conference (MONAMI)'
 link: 'https://link.springer.com/chapter/10.1007/978-3-030-64002-6_16'

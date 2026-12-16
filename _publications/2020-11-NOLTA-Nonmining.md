@@ -3,7 +3,10 @@ title: "Monitoring Private Blockchain Performance on Non-mining Nodes"
 collection: publications
 category: conferences
 permalink: /publication/2020-11-NOLTA-Nonmining
-# excerpt: ''
+figure: /images/publications/nonmining.png
+figure_alt: "Data transmitted and received by four non-mining Raspberry Pi nodes (Figure 5)."
+authors: "Xuan Chen, Kien Nguyen, Hiroo Sekiya"
+venue_short: "NOLTA"
 date: 2020-11-09
 venue: 'International Symposium on Nonlinear Theory and Its Applications (NOLTA)'
 link: 'https://www.ieice.org/publications/proceedings/summary.php?iconf=NOLTA&session_num=A4L-D&number=A4L-D-4&year=2020'

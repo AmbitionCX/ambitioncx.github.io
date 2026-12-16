@@ -128,6 +128,15 @@
   font-size: $type-size-5;
 }
 
+.author__name .name-zh {
+  margin-left: .35em;
+  font-family: "Noto Serif SC", "Songti SC", "STSong", "SimSun", serif;
+  font-size: .72em;
+  font-weight: 500;
+  letter-spacing: .05em;
+  color: #52647b;
+}
+
 .sidebar .author__desktop {
   display: none;
   @media screen and (min-width: 1024px) {

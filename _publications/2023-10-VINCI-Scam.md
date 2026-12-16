@@ -3,13 +3,15 @@ title: "Visual Analytics for Phishing Scam Identification in Blockchain Transact
 collection: publications
 category: conferences
 permalink: /publication/2023-10-VINCI-Scam
-# excerpt: ''
+figure: /images/publications/phishing.jpg
+authors: "Jiaqi Dong, Zishu Qin, Zhou Fang, Xuan Chen, Zengfeng Huang, Haoyun Guo, Richen Liu, Cagatay Turkay, Siming Chen"
+venue_short: "VINCI"
 date: 2023-10-20
 venue: 'International Symposium on Visual Information Communication and Interaction (VINCI)'
 link: 'https://dl.acm.org/doi/abs/10.1145/3615522.3615540'
 paperurl: '/files/2023-10-VINCI-Scam.pdf'
 # slidesurl: ''
-citation: 'J. Dong, Z. Qin, Z. Fang, <strong>X. Chen</strong>, Z. Huang, H. Guo, R. Liu, C. Turkay and S. Chen, "Visual Analytics for Phishing Scam Identification in Blockchain Transactions with Multiple Model Comparison," In Proceedings of the 16th International Symposium on Visual Information Communication and Interaction, VINCI, Association for Computing Machinery, New York, NY, USA, Article 17, 1–9.'
+citation: 'J. Dong, Z. Qin, Z. Fang, <strong>X. Chen</strong>, Z. Huang, H. Guo, R. Liu, C. Turkay and S. Chen, "Visual Analytics for Phishing Scam Identification in Blockchain Transactions with Multiple Model Comparison," In Proceedings of the 16th International Symposium on Visual Information Communication and Interaction, VINCI, Association for Computing Machinery, New York, NY, USA, 2023, Article 17, 1–9.'
 share: false
 ---
 

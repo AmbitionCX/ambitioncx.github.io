@@ -3,7 +3,10 @@ title: "Visual Analytics for Security Threats Detection in Ethereum Consensus La
 collection: publications
 category: manuscripts
 permalink: /publication/2024-03-JoV-Consensus
-# excerpt: ''
+featured: true
+figure: /images/publications/ethereum-consensus.jpg
+authors: "Xuan Chen, Xincan Zhang, Zhaohan Wang, Kerun Yu, Wong Kam-Kwai, Haoyun Guo, Siming Chen"
+venue_short: "JOV"
 date: 2024-03-18
 venue: 'Journal of Visualization'
 link: 'https://link.springer.com/article/10.1007/s12650-024-00969-z'

@@ -11,7 +11,13 @@ layout: compress
     {% include head/custom.html %}
   </head>
 
-  <body>
+  {% if page.layout == "home" %}
+    <body class="home-page">
+  {% elsif page.collection == "publications" or page.url == "/publications/" or page.url == "/cv/" %}
+    <body class="academic-page">
+  {% else %}
+    <body>
+  {% endif %}
 
     {% include browser-upgrade.html %}
     {% include masthead.html %}
@@ -19,7 +25,7 @@ layout: compress
     {{ content }}
 
     <div class="page__footer">
-      <footer>
+      <footer class="site-width">
         {% include footer/custom.html %}
         {% include footer.html %}
       </footer>
